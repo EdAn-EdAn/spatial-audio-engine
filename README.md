@@ -1,3 +1,7 @@
+
+
+
+
 <p align="center">
   <img src="hero_banner.svg" alt="AURA 3D Spatial Audio Engine Banner" width="100%"/>
 </p>
@@ -6,7 +10,7 @@
 
 Real-time **48 kHz / 512-sample** binaural spatializer and channel-separation DSP engine that transforms flat Windows stereo audio into an externalized **virtual 7.1 surround soundstage** on standard headphones—without virtual audio cables.
 
-> **Architecture Explainer:** Watch [`explainer_demo.mp4`](explainer_demo.mp4) for a 4:3 Ligne-Claire walkthrough of the 8-stage DSP pipeline, Woodworth ITD/ILD acoustics, and observed real-time benchmarks.
+https://github.com/user-attachments/assets/7cbb1d9b-14e8-4935-a333-f6405dbaf10c
 
 <p align="center"><a href="explainer_demo.mp4"><img src="explainer_preview.gif" alt="Watch 4:3 Architecture Explainer (click for full MP4 with audio)" width="85%" /></a></p>
 
