@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420">
+  <rect width="1100" height="420" rx="16" fill="#0F172A"/>
+  <text x="48" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">Observed DSP Buffer Latency by Preset (48 kHz / 512 Samples)</text>
+  <text x="48" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94A3B8">Real-time frame deadline: 10.67 ms  •  All presets complete well under budget (mean 1.96–3.67 ms)</text>
+
+  <!-- Deadline line at x = 48 + 220 + (10.67/12)*720 = 908 -->
+  <line x1="908" y1="104" x2="908" y2="365" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="908" y="98" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#EF4444">10.67 ms Real-Time Deadline</text>
+
+  <!-- Grid -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#CBD5E1">
+    <!-- Movie Theater: mean 1.96, p95 2.33 -->
+    <text x="48" y="140" font-weight="600">Movie Theater</text>
+    <rect x="240" y="120" width="118" height="24" rx="5" fill="#38BDF8"/>
+    <text x="368" y="137" fill="#38BDF8" font-weight="700">1.96 ms mean (p95: 2.33 ms)</text>
+
+    <!-- Music Studio: mean 2.20, p95 2.89 -->
+    <text x="48" y="192" font-weight="600">Music Studio</text>
+    <rect x="240" y="172" width="132" height="24" rx="5" fill="#34D399"/>
+    <text x="382" y="189" fill="#34D399" font-weight="700">2.20 ms mean (p95: 2.89 ms)</text>
+
+    <!-- Dialogue / Podcast: mean 2.34, p95 3.00 -->
+    <text x="48" y="244" font-weight="600">Dialogue / Podcast</text>
+    <rect x="240" y="224" width="140" height="24" rx="5" fill="#A78BFA"/>
+    <text x="390" y="241" fill="#A78BFA" font-weight="700">2.34 ms mean (p95: 3.00 ms)</text>
+
+    <!-- Gaming 3D: mean 3.67, p95 5.57 -->
+    <text x="48" y="296" font-weight="600">Gaming 3D</text>
+    <rect x="240" y="276" width="220" height="24" rx="5" fill="#FBBF24"/>
+    <text x="470" y="293" fill="#FBBF24" font-weight="700">3.67 ms mean (p95: 5.57 ms)</text>
+
+    <!-- Bypass (Flat): mean 0.0031 -->
+    <text x="48" y="348" font-weight="600">Bypass (Flat)</text>
+    <rect x="240" y="328" width="4" height="24" rx="2" fill="#94A3B8"/>
+    <text x="254" y="345" fill="#94A3B8" font-weight="700">0.0031 ms mean (zero-copy passthrough)</text>
+  </g>
+</svg>
