@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520">
+  <rect width="1200" height="520" rx="16" fill="#0F172A"/>
+  <text x="48" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">8-Stage Real-Time Spatial Audio DSP Pipeline (48 kHz / 512 Samples)</text>
+  <text x="48" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#94A3B8">WASAPI Loopback Input  →  Mid/Side Decomposition  →  Virtual 7.1 HRTF  →  Room Reflections  →  Headphone Output</text>
+
+  <!-- Row 1: Capture -> M/S -> Surround -> LFE -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- Box 1 -->
+    <rect x="48" y="108" width="240" height="128" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="68" y="138" font-size="12" font-weight="700" fill="#38BDF8">STAGE 1 • CAPTURE</text>
+    <text x="68" y="164" font-size="16" font-weight="700" fill="#F8FAFC">WASAPI Loopback</text>
+    <text x="68" y="188" font-size="12" fill="#CBD5E1">PyAudioWPatch non-blocking</text>
+    <text x="68" y="206" font-size="12" fill="#CBD5E1">Queue(maxsize=32) • float32</text>
+
+    <line x1="288" y1="172" x2="332" y2="172" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="332,166 344,172 332,178" fill="#64748B"/>
+
+    <!-- Box 2 -->
+    <rect x="344" y="108" width="250" height="128" rx="12" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+    <text x="364" y="138" font-size="12" font-weight="700" fill="#34D399">STAGE 2 • M/S &amp; DIALOGUE</text>
+    <text x="364" y="164" font-size="16" font-weight="700" fill="#F8FAFC">Mid/Side + Vocal Boost</text>
+    <text x="364" y="188" font-size="12" fill="#CBD5E1">Bandpass 900–3800 Hz (C)</text>
+    <text x="364" y="206" font-size="12" fill="#CBD5E1">FL/FR center bleed cancel (0.65×)</text>
+
+    <line x1="594" y1="172" x2="638" y2="172" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="638,166 650,172 638,178" fill="#64748B"/>
+
+    <!-- Box 3 -->
+    <rect x="650" y="108" width="245" height="128" rx="12" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/>
+    <text x="670" y="138" font-size="12" font-weight="700" fill="#A78BFA">STAGE 3 • SURROUND</text>
+    <text x="670" y="164" font-size="16" font-weight="700" fill="#F8FAFC">Ring Delay &amp; Highpass</text>
+    <text x="670" y="188" font-size="12" fill="#CBD5E1">Side HPF &gt; 140 Hz (clean bass)</text>
+    <text x="670" y="206" font-size="12" fill="#CBD5E1">SL/SR 11 ms  •  RL/RR 24 ms</text>
+
+    <line x1="895" y1="172" x2="939" y2="172" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="939,166 951,172 939,178" fill="#64748B"/>
+
+    <!-- Box 4 -->
+    <rect x="951" y="108" width="201" height="128" rx="12" fill="#1E293B" stroke="#FBBF24" stroke-width="2"/>
+    <text x="971" y="138" font-size="12" font-weight="700" fill="#FBBF24">STAGE 4 • SUB-BASS</text>
+    <text x="971" y="164" font-size="16" font-weight="700" fill="#F8FAFC">LFE Channel</text>
+    <text x="971" y="188" font-size="12" fill="#CBD5E1">Lowpass ≤ 100 Hz</text>
+    <text x="971" y="206" font-size="12" fill="#CBD5E1">tanh() warm saturation</text>
+
+    <!-- Connector down -->
+    <line x1="1051" y1="236" x2="1051" y2="296" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="1045,296 1051,308 1057,296" fill="#64748B"/>
+
+    <!-- Row 2 (Right to Left): HRTF -> Crossfeed -> Room -> Limiter -->
+    <!-- Box 5 -->
+    <rect x="860" y="308" width="292" height="140" rx="12" fill="#1E293B" stroke="#F472B6" stroke-width="2"/>
+    <text x="880" y="338" font-size="12" font-weight="700" fill="#F472B6">STAGE 5 • BINAURAL HRTF</text>
+    <text x="880" y="364" font-size="16" font-weight="700" fill="#F8FAFC">Woodworth ITD + ILD</text>
+    <text x="880" y="388" font-size="12" fill="#CBD5E1">Head radius 8.75 cm • 343 m/s</text>
+    <text x="880" y="406" font-size="12" fill="#CBD5E1">Contralateral shadow LPF 1800 Hz</text>
+    <text x="880" y="424" font-size="12" fill="#CBD5E1">Rear Pinna notch 7200 Hz (Q=2.0)</text>
+
+    <line x1="860" y1="378" x2="816" y2="378" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="816,372 804,378 816,384" fill="#64748B"/>
+
+    <!-- Box 6 -->
+    <rect x="574" y="308" width="230" height="140" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+    <text x="594" y="338" font-size="12" font-weight="700" fill="#38BDF8">STAGE 6 • CROSSFEED</text>
+    <text x="594" y="364" font-size="16" font-weight="700" fill="#F8FAFC">Natural Bleed</text>
+    <text x="594" y="388" font-size="12" fill="#CBD5E1">Gentle 0.12× crossfeed</text>
+    <text x="594" y="406" font-size="12" fill="#CBD5E1">Reduces headphone fatigue</text>
+
+    <line x1="574" y1="378" x2="530" y2="378" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="530,372 518,378 530,384" fill="#64748B"/>
+
+    <!-- Box 7 -->
+    <rect x="288" y="308" width="230" height="140" rx="12" fill="#1E293B" stroke="#A78BFA" stroke-width="2"/>
+    <text x="308" y="338" font-size="12" font-weight="700" fill="#A78BFA">STAGE 7 • ACOUSTICS</text>
+    <text x="308" y="364" font-size="16" font-weight="700" fill="#F8FAFC">Room &amp; Comb Reverb</text>
+    <text x="308" y="388" font-size="12" fill="#CBD5E1">4 early taps (18–62 ms)</text>
+    <text x="308" y="406" font-size="12" fill="#CBD5E1">4 parallel comb filters</text>
+
+    <line x1="288" y1="378" x2="244" y2="378" stroke="#64748B" stroke-width="2.5"/>
+    <polygon points="244,372 232,378 244,384" fill="#64748B"/>
+
+    <!-- Box 8 -->
+    <rect x="48" y="308" width="184" height="140" rx="12" fill="#1E293B" stroke="#34D399" stroke-width="2"/>
+    <text x="68" y="338" font-size="12" font-weight="700" fill="#34D399">STAGE 8 • OUTPUT</text>
+    <text x="68" y="364" font-size="16" font-weight="700" fill="#F8FAFC">Soft Limiter</text>
+    <text x="68" y="388" font-size="12" fill="#CBD5E1">tanh() above 0.95</text>
+    <text x="68" y="406" font-size="12" fill="#CBD5E1">Clamped [-1.0, 1.0]</text>
+  </g>
+</svg>
