@@ -8,6 +8,8 @@ Real-time **48 kHz / 512-sample** binaural spatializer and channel-separation DS
 
 > **Architecture Explainer:** Watch [`explainer_demo.mp4`](explainer_demo.mp4) for a 4:3 Ligne-Claire walkthrough of the 8-stage DSP pipeline, Woodworth ITD/ILD acoustics, and observed real-time benchmarks.
 
+<p align="center"><a href="explainer_demo.mp4"><img src="explainer_preview.gif" alt="Watch 4:3 Architecture Explainer (click for full MP4 with audio)" width="85%" /></a></p>
+
 ---
 
 ## Key Capabilities
@@ -56,6 +58,7 @@ Measured on `48000 Hz` stereo float32 frames (`512` samples/buffer, `10.67 ms` r
 - [`benchmark_summary.json`](benchmark_summary.json) — Observed unit test and per-preset latency metrics.
 - [`requirements.txt`](requirements.txt) — Python dependencies (`numpy`, `scipy`, `sounddevice`, `PyQt6`, `pyaudiowpatch`).
 - [`explainer_demo.mp4`](explainer_demo.mp4) — 4:3 (`1280×960` @ 30 fps) Ligne-Claire architecture explainer video.
+- [`explainer_preview.gif`](explainer_preview.gif) — Animated 4:3 (`640×480`) README preview of the architecture explainer.
 
 ---
 
